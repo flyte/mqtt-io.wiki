@@ -1,0 +1,1 @@
+Configuration is stored in a YAML file which is passed as an argument to the server on startup. It consists of various sections, which configure aspects of the software itself, and of the hardware your device is connected to.
