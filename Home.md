@@ -208,6 +208,10 @@ During initialisation of the software, the config file will be parsed and a list
 
 The structure of topics follow a set of rules. Each topic will begin with the string set for `topic_prefix` in the `mqtt` section of the config file. The `name` set within the config file for each of the inputs and outputs will be used to identify it within the topic.
 
+**Status**
+
+`<topic_prefix>/<status_topic>` - messages will be published to this topic containing information about the state of the software. Unless changed in the `mqtt` section of the config file, the payloads will either be `running`, `stopped` or `dead`.
+
 **Digital Inputs**
 
 `<topic_prefix>/input/<input_name>` - each change to the logic level of an input GPIO pin will be published here with the payload specified in `on_payload` and `off_payload` for this input.
@@ -221,6 +225,18 @@ The structure of topics follow a set of rules. Each topic will begin with the st
 `<topic_prefix>/output/<output_name>/set_on_ms` - publish a message to this topic using an integer payload in order to set this output 'on' for the given number of milliseconds. After this time, the output will be set to 'off'.
 
 `<topic_prefix>/output/<output_name>/set_off_ms` - as above, but set the output to 'off', and then 'on' after the specified number of milliseconds.
+
+**Sensors**
+
+`<topic_prefix>/sensor/<sensor_name>` - each time a sensor is read, its value will be published in the payload of a message to this topic.
+
+**Stream Reads**
+
+`<topic_prefix>/stream/<stream_read_name>` - each time new data are received on this stream, they will be published in the payload of a message to this topic.
+
+**Stream Writes**
+
+`<topic_prefix>/stream/<stream_write_name>` - publish a message to this topic and the data in its payload will be sent to this stream.
 
 ## Hardware Modules
 
