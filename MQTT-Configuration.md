@@ -69,6 +69,4 @@ What name to announce to Home Assistant when publishing discovery payloads. Defa
 
 This is a dict subsection that contains all TLS encryption settings, when using an encrypted connection to the MQTT server.
 
-See the following page for details of these settings:
-
-[MQTT TLS](/flyte/pi-mqtt-gpio/wiki/MQTT-TLS)
+See the [MQTT TLS](/flyte/pi-mqtt-gpio/wiki/MQTT-TLS-Configuration) page for details of these settings.
