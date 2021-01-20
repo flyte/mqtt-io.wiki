@@ -1,5 +1,3 @@
-# MQTT
-
 This section, unsurprisingly, handles all of the configuration for the software's connection to the MQTT server.
 
 ## Configuration Elements
