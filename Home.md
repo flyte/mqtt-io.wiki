@@ -160,7 +160,9 @@ GPIO, sensor and stream modules are written specifically for each individual typ
 
 If a module requires any third party Python dependencies, they will be listed in the module code and installed as part of the module initialisation at runtime. This is so that the requirements for this project as a whole do not have to list and install every possible piece of hardware that's supported.
 
-## Configuration
+## Configuration Overview
+
+_For more detailed information about configuration visit the [Configuration](/flyte/pi-mqtt-gpio/wiki/Configuration) page._
 
 The software is configured using a single YAML file specified as the first argument upon execution.
 
