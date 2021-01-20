@@ -1,5 +1,3 @@
-# MQTT TLS
-
 The options in this section map directly to the [paho-mqtt TLS settings](https://www.eclipse.org/paho/index.php?page=clients/python/docs/index.php#tls-set), so refer to those for more information.
 
 ### enabled
