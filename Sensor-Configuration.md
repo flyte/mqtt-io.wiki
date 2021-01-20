@@ -18,8 +18,6 @@ Name of the class of sensor module used (`lm75`, `dht22` etc.) for this configur
 
 Whether to run the 'cleanup' functions for this module when the software exits. Defaults to `true`.
 
----
-
 ## sensor_inputs
 
 List of dictionary values which will contain the following options. Further options may be added by the sensor module itself.
