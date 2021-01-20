@@ -73,4 +73,4 @@ This is a dict subsection that contains all TLS encryption settings, when using 
 
 See the following page for details of these settings:
 
-[MQTT TLS]() TODO - link me
+[MQTT TLS](/flyte/pi-mqtt-gpio/wiki/MQTT-TLS)
