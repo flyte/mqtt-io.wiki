@@ -4,12 +4,4 @@ To ensure that configuration errors are caught as rapidly as possible, the softw
 
 ## Sections
 
-[MQTT]()
-
-[GPIO]()
-
-[Sensors]()
-
-[Streams]()
-
-[Logging]()
+Use the table of contents on the right hand side to view documentation for each of the sections within the config file.
