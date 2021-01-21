@@ -4,6 +4,39 @@ MQTT IO is a server daemon which exposes general purpose IO (GPIO), hardware sen
 
 Originally built for the Raspberry Pi and its built in GPIO, the project quickly moved on to support other hardware platforms and many other GPIO modules, such as Banana Pi and PCF8574 GPIO chip.
 
+## Page Contents
+
+- [MQTT IO](#mqtt-io)
+  - [Page Contents](#page-contents)
+- [Usage Scenarios](#usage-scenarios)
+  - [Remote controlled mains sockets](#remote-controlled-mains-sockets)
+    - [**Example configuration**](#example-configuration)
+  - [Temperature and humidity sensor](#temperature-and-humidity-sensor)
+    - [**Example configuration**](#example-configuration-1)
+  - [Float switch for water tank](#float-switch-for-water-tank)
+    - [**Example configuration**](#example-configuration-2)
+- [Design Overview](#design-overview)
+  - [Configuration Overview](#configuration-overview)
+    - [`mqtt`](#mqtt)
+    - [`gpio_modules`, `sensor_modules`, `stream_modules`](#gpio_modules-sensor_modules-stream_modules)
+    - [`digital_inputs`, `digital_outputs`](#digital_inputs-digital_outputs)
+    - [`sensor_inputs`](#sensor_inputs)
+    - [`stream_reads`, `stream_writes`](#stream_reads-stream_writes)
+  - [MQTT Usage](#mqtt-usage)
+    - [Client ID](#client-id)
+        - [Device 1](#device-1)
+        - [Device 2](#device-2)
+  - [Hardware Modules](#hardware-modules)
+  - [GPIO](#gpio)
+  - [Sensors](#sensors)
+  - [Streams](#streams)
+  - [Module Requirements](#module-requirements)
+  - [Runtime Startup Sequence](#runtime-startup-sequence)
+  - [Interrupts](#interrupts)
+  - [Home Assistant Discovery](#home-assistant-discovery)
+  - [Installation, Execution and Deployment](#installation-execution-and-deployment)
+  - [TODO](#todo)
+
 # Usage Scenarios
 
 Since this is a piece of software that ties one thing (MQTT) to another (GPIO, sensors, streams), there are endless scenarios in which it can be used. Home Automation is where the software was born, but anywhere you require programmatic control of hardware devices, this software may be of use.
