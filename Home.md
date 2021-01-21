@@ -1,6 +1,6 @@
 # MQTT IO
 
-MQTT IO is a server daemon which exposes general purpose IO (GPIO), hardware sensors and serial devices to an MQTT message bus, enabling remote monitoring and control. Home automation is a particular focus of the project, and is where it's been implemented and tested the most.
+MQTT IO is a server daemon which exposes general purpose IO (GPIO), hardware sensors and serial devices to an MQTT server, enabling remote monitoring and control. Home automation is a particular focus of the project, and is where it's been implemented and tested the most.
 
 Originally built for the Raspberry Pi and its built in GPIO, the project quickly moved on to support other hardware platforms and many other GPIO modules, such as Banana Pi and PCF8574 GPIO chip.
 
@@ -237,6 +237,32 @@ The structure of topics follow a set of rules. Each topic will begin with the st
 **Stream Writes**
 
 `<topic_prefix>/stream/<stream_write_name>` - publish a message to this topic and the data in its payload will be sent to this stream.
+
+### Client ID
+
+The MQTT client ID identifies an instance of the software with the MQTT broker. It allows the broker to keep track of the state of the instance so that it can resume when it reconnects. This means that the ID _must_ be unique for each instance that connects to the MQTT broker.
+
+Since the MQTT client ID for each instance of the software is based on the `topic_prefix` supplied in config (#24), having multiple instances share the same `topic_prefix` will require you to set a different `client_id` for each:
+
+##### Device 1
+
+```yaml
+mqtt:
+  host: test.mosquitto.org
+  client_id: mqtt-io-device1
+  topic_prefix: home/office
+```
+
+##### Device 2
+
+```yaml
+mqtt:
+  host: test.mosquitto.org
+  client_id: mqtt-io-device2
+  topic_prefix: home/office
+```
+
+This configuration isn't explicitly supported by the software, so it's important to understand that you'll get multiple responses when setting outputs and won't be able to identify their confirmations or and changed input messages.
 
 ## Hardware Modules
 
