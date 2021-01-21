@@ -1,13 +1,9 @@
-# MQTT IO
-
 MQTT IO is a server daemon which exposes general purpose IO (GPIO), hardware sensors and serial devices to an MQTT server, enabling remote monitoring and control. Home automation is a particular focus of the project, and is where it's been implemented and tested the most.
 
 Originally built for the Raspberry Pi and its built in GPIO, the project quickly moved on to support other hardware platforms and many other GPIO modules, such as Banana Pi and PCF8574 GPIO chip.
 
 ## Page Contents
 
-- [MQTT IO](#mqtt-io)
-  - [Page Contents](#page-contents)
 - [Usage Scenarios](#usage-scenarios)
   - [Remote controlled mains sockets](#remote-controlled-mains-sockets)
     - [**Example configuration**](#example-configuration)
