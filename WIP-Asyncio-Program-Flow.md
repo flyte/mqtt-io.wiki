@@ -19,7 +19,7 @@
 
 - MQTT message received to `<topic_prefix>/output/<output_name>/set_on_ms` (or `/set_off_ms`)
 - Output name parsed from topic
-- Bespoke async function created to handle the toggling of the output with the delay in the middle (`set_ms()`)
+- Async closure function created to handle the toggling of the output with the delay in the middle (`set_ms()`)
 - `set_ms()` task added to the task loop
 
 `set_ms()`:
