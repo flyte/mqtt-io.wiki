@@ -31,5 +31,17 @@
 - Digital output set to the inverse of desired value (off or on)
 - MQTT message published to `<topic_prefix>/output/<output_name>` to confirm output change
 
+## Digital input value changed and published (polling)
 
-Input value changed and published
+`digital_input_poller()`:
+
+- Input change recognised
+- `DigitalInputChangedEvent` event fired with details of the change
+
+`EventBus.fire()`:
+
+- Task added to task loop for `publish_callback()`
+
+`publish_callback()`:
+
+- MQTT message published to `<topic_prefix>/input/<input_name>` with payload set according to the input's new value
