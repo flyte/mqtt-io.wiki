@@ -1,4 +1,4 @@
-### Set output
+## Set output
 
 `_handle_mqtt_message()`:
 
@@ -13,7 +13,7 @@
 - `set_digital_output()` called to set the output
 - MQTT message published to `<topic_prefix>/output/<output_name>` to confirm output change
 
-Set output for x ms
+## Set output for x ms
 
 `_handle_mqtt_message()`:
 
