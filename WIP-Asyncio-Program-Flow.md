@@ -1,3 +1,9 @@
+- [Set output](#set-output)
+- [Set output for x ms](#set-output-for-x-ms)
+- [Digital input value changed and published (polling)](#digital-input-value-changed-and-published-polling)
+- [Initialise sensor input](#initialise-sensor-input)
+- [Sensor value read and published](#sensor-value-read-and-published)
+
 ## Set output
 
 `_handle_mqtt_message()`:
