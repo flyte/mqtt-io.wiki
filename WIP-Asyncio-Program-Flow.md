@@ -79,3 +79,30 @@
 `publish_callback()`:
 
 - MQTT message published to `<topic_prefix>/input/<input_name>` with payload set according to the input's new value
+
+## Initialise sensor input
+
+`_init_sensor_inputs()`:
+
+- Async closure function created to publish results of sensor reads (`publish_sensor_callback()`)
+- `SensorReadEvent` event subscribed to with `publish_sensor_callback()`
+- Sensor input config validated and normalised
+- Sensor module's `setup_sensor()` method called
+- Async closure function created to loop forever and poll the sensor at the configured interval (`poll_sensor()`)
+- Task added to task loop for `poll_sensor()`
+
+## Sensor value read and published
+
+`poll_sensor()`:
+
+- Sensor module used to get value of sensor
+- Sensor value rounded to desired number of digits
+- `SensorReadEvent` event fired with details of read value
+
+`EventBus.fire()`:
+
+- Task added to task loop for `publish_sensor_callback()`
+
+`publish_sensor_callback()`:
+
+- MQTT message published to `<topic_prefix>/sensor/<sensor_name>` with read sensor value
