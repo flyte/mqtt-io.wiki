@@ -28,8 +28,7 @@ digital_inputs:
     pin: 5
     interrupt: falling
     interrupt_for:
-      mcp:
-        - mcp3
+      - mcp3
 
   - name: mcp3
     module: mcp23017
