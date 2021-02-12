@@ -10,6 +10,8 @@ Sometimes, like with the Raspberry Pi, this means that we get an interrupt on a 
 
 Other times, like with the MCP23017, we get no information from the software library that an interrupt has occurred, but by connecting its interrupt output pin to a Raspberry Pi input pin, we can use the software callback to trigger a read of the MCP23017's registers that specify which pin changed, and what value it got set to.
 
+[[images/pimcp.png]]
+
 This is configured by adding the `interrupt_for` section to a `digital_input` entry in the config file:
 
 ```yaml
