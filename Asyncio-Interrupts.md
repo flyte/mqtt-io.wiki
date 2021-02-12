@@ -12,7 +12,7 @@ Other times, like with the MCP23017, we get no information from the software lib
 
 [[images/pimcp.png]]
 
-This is configured by adding the `interrupt_for` section to a `digital_input` entry in the config file:
+This is configured by adding the `interrupt_for` section to a `digital_inputs` entry in the config file:
 
 ```yaml
 gpio_modules:
