@@ -4,6 +4,7 @@ the config options for each section and provides examples.
 <!-- TOC -->
 
 - [`mqtt`](#mqtt)
+  - [mqtt.`ha_discovery`](#mqttha_discovery)
   - [mqtt.`tls`](#mqtttls)
 - [`gpio_modules`](#gpio_modules)
 - [`sensor_modules`](#sensor_modules)
@@ -195,37 +196,6 @@ Payload to send on the status topic when the software has exited unexpectedly.
 > Uses [MQTT Last Will and Testament](https://www.hivemq.com/blog/mqtt-essentials-part-9-last-will-and-testament/)
 to make the server automatically send this payload if our connection fails.
 
-- ## mqtt.`discovery`
-
-```yaml
-Type: boolean
-Required: no
-Default: false
-```
-
-Enable [Home Assistant MQTT discovery](https://www.home-assistant.io/docs/mqtt/discovery/)
-of our configured devices.
-
-- ## mqtt.`discovery_prefix`
-
-```yaml
-Type: string
-Required: no
-Default: homeassistant
-```
-
-Prefix for the Home Assistant MQTT discovery topic.
-
-- ## mqtt.`discovery_name`
-
-```yaml
-Type: string
-Required: no
-Default: MQTT IO
-```
-
-Name to identify this "device" in Home Assistant.
-
 - ## mqtt.`client_module`
 
 ```yaml
@@ -238,6 +208,43 @@ MQTT Client implementation module path.
 
 > There's currently only one implementation, which uses the
 [asyncio-mqtt](https://github.com/sbtinstruments/asyncio-mqtt/) client.
+
+## mqtt.`ha_discovery`
+
+```yaml
+Type: dict
+Required: no
+```
+
+- - ### mqtt.ha_discovery.`enabled`
+
+```yaml
+Type: boolean
+Required: yes
+```
+
+Enable [Home Assistant MQTT discovery](https://www.home-assistant.io/docs/mqtt/discovery/)
+of our configured devices.
+
+- - ### mqtt.ha_discovery.`prefix`
+
+```yaml
+Type: string
+Required: no
+Default: homeassistant
+```
+
+Prefix for the Home Assistant MQTT discovery topic.
+
+- - ### mqtt.ha_discovery.`name`
+
+```yaml
+Type: string
+Required: no
+Default: MQTT IO
+```
+
+Name to identify this "device" in Home Assistant.
 
 ## mqtt.`tls`
 
