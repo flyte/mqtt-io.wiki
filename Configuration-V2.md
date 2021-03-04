@@ -36,7 +36,8 @@ mqtt:
   host: test.mosquitto.org
   port: 8883
   topic_prefix: mqtt_io
-  discovery: yes
+  ha_discovery:
+    enabled: yes
   tls:
     enabled: yes
     ca_certs: mosquitto.org.crt
